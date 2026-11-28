@@ -22,11 +22,16 @@ Les quatre questions posées par l'énoncé (section 3.6) :
 - Écarté : une table de jours séparée.
 - Raison : plus simple pour la durée du test ; limite connue : pas de requête SQL sur les jours.
 ## D4 - Contenu du badge
-- Retenu : le badge ne contient qu'un identifiant aléatoire (UUID) ; le secret de
-  signature reste côté serveur. Le code affiché sera dérivé du secret et du temps
-  (détail à l'étape badges).
+
+- Retenu : code tournant `uid.pas.signature`. `uid` est aléatoire, `pas` est la tranche de
+  30 s, `signature` est un HMAC-SHA256 calculé avec un secret qui reste sur le serveur. Rien
+  de nominatif n'est lisible.
 - Écarté : un code statique contenant l'identifiant de l'élève.
-- Raison : un badge photographié ne doit pas permettre de se faire passer pour l'élève.
+- Raison : un badge photographié ne doit pas permettre de se faire passer pour l'élève. Une
+  photo expire après environ 30 s, plus une tolérance d'horloge de 60 s.
+- Contrainte pour l'agent : le badge est le téléphone du parent qui affiche le code vivant,
+  pas un support imprimé. L'appareil de scan doit avoir une horloge à peu près juste.
+- Limite connue : le secret est stocké en clair en base ; en production il serait chiffré.
 
 ## D5 - Anti-doublon de synchronisation
 - Retenu : identifiant d'événement généré par l'appareil, avec contrainte d'unicité
@@ -59,6 +64,12 @@ Les quatre questions posées par l'énoncé (section 3.6) :
 - Retenu : un décorateur unique `role_requis` appliqué à chaque vue, côté serveur.
 - Écarté : masquer des boutons dans l'interface.
 - Raison : l'interface n'est pas une barrière ; chaque vue vérifie le rôle elle-même.
+## D11 - Vérification hors ligne
+
+- Retenu : le scanner enregistre le code brut ; le serveur le vérifie à la synchronisation,
+  avec l'heure du scan corrigée de l'écart d'horloge (voir D12).
+- Écarté : vérifier la signature sur l'appareil.
+- Raison : cela obligerait à stocker les secrets de tous les badges sur chaque tablette.
 ## D12 - Horloge fausse sur l'appareil
 - Retenu : la tablette envoie son heure à chaque lot ; le serveur calcule l'écart,
   corrige l'heure du scan, enregistre l'heure brute, l'heure corrigée et l'écart. Si

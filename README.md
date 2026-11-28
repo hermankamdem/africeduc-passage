@@ -14,6 +14,10 @@ les parents et produire une synthèse du jour.
   grâce à un service worker et à IndexedDB.
 - **pytest** et **GitHub Actions** pour les tests.
 - **IA** : appel HTTP au service Anthropic, optionnel (voir « Mode dégradé »).
+## Nom affiché
+
+L'application s'affiche sous le nom **HK_checking** (réglage `APP_NAME`, modifiable dans
+`.env`). « Passage » est le nom du projet.
 
 ## Installation et lancement
 
